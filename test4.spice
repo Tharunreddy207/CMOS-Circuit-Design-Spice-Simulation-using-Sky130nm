@@ -1,0 +1,35 @@
+*Model Description
+.param temp=27
+
+*Including your local sky130 library file
+.lib "sky130_fd_pr/models/sky130.lib.spice" tt
+
+*Netlist Description
+XM1 out in vdd vdd sky130_fd_pr__pfet_01v8 w=0.9375 l=0.25
+XM2 out in 0 0 sky130_fd_pr__nfet_01v8 w=0.375 l=0.25
+
+cload out 0 10f
+
+Vdd vdd 0 2.5
+Vin in 0 2.5
+
+.control
+let powerSupply = 2.5
+alter Vdd = powerSupply
+
+let voltageSupplyVariation = 0
+dowhile voltageSupplyVariation < 5
+    dc Vin 0 2.5 0.01
+    let powerSupply = powerSupply - 0.5
+    alter Vdd = powerSupply
+    let voltageSupplyVariation = voltageSupplyVariation + 1
+end
+
+plot dc1.out vs in dc2.out vs in dc3.out vs in dc4.out vs in dc5.out vs in xlabel "input voltage [V]" ylabel "output voltage [V]" title "Inverter dc characteristics as a function of supply voltage"
+.endc
+
+*simulation commands from image_bb283e.png
+.op
+.dc vin 0 2.5 0.05 vdd 0 2.5 0.5
+
+.end

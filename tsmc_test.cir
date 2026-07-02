@@ -1,0 +1,26 @@
+*** MODEL Descriptions ***
+.MODEL nmos NMOS (
++ LEVEL = 49          
++ VTH0  = 0.43         TOX   = 5.7E-9      
++ U0    = 450          LINT  = 1.5E-8      
++ WINT  = 1.5E-8       CJSW  = 2.4E-10     
++ CGDO  = 2.8E-10      CGSO  = 2.8E-10     
+)
+
+*** NETLIST Description ***
+M1 vdd n1 0 0 nmos W=1.8u L=1.2u
+R1 in n1 55
+Vdd vdd 0 2.5
+Vin in 0 2.5
+
+*** SIMULATION Commands ***
+.op
+
+.dc Vin 0 2.5 0.1 Vdd 0 2.5 2.5
+
+.control
+run
+plot i(Vdd)
+.endc
+
+.end
